@@ -1,4 +1,3 @@
-﻿
 using System.ComponentModel.DataAnnotations;
 using IE3_P1.Data;
 

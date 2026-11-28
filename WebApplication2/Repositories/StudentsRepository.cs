@@ -1,4 +1,3 @@
-﻿
 using Microsoft.EntityFrameworkCore;
 using IE3_P1.Data;
 using IE3_P1.DTO.Students;
@@ -35,7 +34,6 @@ namespace IE3_P1.Repositories
         public async Task<StudentResponse?> GetByIdAsync(int id)
         {
             var student = await _context.Students.FindAsync(id);
-
             if (student == null) return null;
 
             return new StudentResponse
@@ -48,44 +46,15 @@ namespace IE3_P1.Repositories
             };
         }
 
-        public async Task<CreateStudentResponse> CreateAsync(
-            CreateStudentRequest dto)
-        {
-            var entity = new Student
-            {
-                Name = dto.Name,
-                Email = dto.Email,
-                Gender = dto.Gender,
-                CourseId = dto.CourseId
-            };
-
-            await _context.Students.AddAsync(entity);
-            await _context.SaveChangesAsync();
-
-            return new CreateStudentResponse
-            {
-                Id = entity.Id,
-                Name = entity.Name,
-                Email = entity.Email,
-                Gender = entity.Gender,
-                CourseId = entity.CourseId
-            };
-        }
-
         public async Task UpdateAsync(int id, UpdateStudentRequest dto)
         {
             var student = await _context.Students.FindAsync(id);
-
-            if (student == null)
-                throw new KeyNotFoundException(
-                    $"Student with Id {id} not found.");
+            if (student == null) throw new KeyNotFoundException($"Student with Id {id} not found.");
 
             if (dto.Name != null) student.Name = dto.Name;
             if (dto.Email != null) student.Email = dto.Email;
-            if (dto.Gender.HasValue)
-                student.Gender = dto.Gender.Value;
-            if (dto.CourseId.HasValue)
-                student.CourseId = dto.CourseId.Value;
+            if (dto.Gender.HasValue) student.Gender = dto.Gender.Value;
+            if (dto.CourseId.HasValue) student.CourseId = dto.CourseId.Value;
 
             await _context.SaveChangesAsync();
         }
@@ -93,10 +62,7 @@ namespace IE3_P1.Repositories
         public async Task DeleteAsync(int id)
         {
             var student = await _context.Students.FindAsync(id);
-
-            if (student == null)
-                throw new KeyNotFoundException(
-                    $"Student with Id {id} not found.");
+            if (student == null) throw new KeyNotFoundException($"Student with Id {id} not found.");
 
             _context.Students.Remove(student);
             await _context.SaveChangesAsync();
